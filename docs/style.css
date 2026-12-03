@@ -123,3 +123,8 @@ details p{margin:12px 0 0;color:var(--muted)}
 .lab a{color:var(--muted)}
 .lab a:hover{color:var(--text)}
 .lab nav{display:flex;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+
+/* hitvallás */
+.hitvallas p{font-size:clamp(20px,2.6vw,24px);line-height:1.35;letter-spacing:-.01em;max-width:34ch;margin:0;padding:20px 0;border-bottom:1px solid var(--line)}
+.hitvallas p:first-child{padding-top:0}
+.hitvallas p.zaro{font-weight:800;letter-spacing:-.02em;border-bottom:0;color:var(--accent-text)}
