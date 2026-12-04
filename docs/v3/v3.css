@@ -149,3 +149,59 @@
 .urlap .uzenet.hiba{color:var(--accent-text)}
 .urlap .tartalek{margin:12px 0 0;font-size:14px;color:var(--muted)}
 @media (max-width:860px){.ajanlat-doboz{grid-template-columns:minmax(0,1fr);padding:32px 20px;gap:28px}.urlap .mezok{grid-template-columns:minmax(0,1fr)}}
+
+/* hero: kódból rajzolt fejlesztés-animáció (mindkét témában sötét ablak, mint egy szerkesztő) */
+.kodanim{--ka-bg:#1b1b1b;--ka-panel:#242424;--ka-vonal:#3a3837;--ka-szoveg:#e9e4e2;--ka-halk:#8f8785;
+  aspect-ratio:1440/856;display:grid;grid-template-rows:34px minmax(0,1fr);background:var(--ka-bg);color:var(--ka-szoveg);text-align:left;font-family:var(--mono)}
+.ka-fej{display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--ka-vonal);background:var(--ka-panel)}
+.ka-fej i{width:11px;height:11px;border-radius:50%;background:#4a4645}
+.ka-fej span{margin-left:12px;font-size:12px;color:var(--ka-halk)}
+.ka-test{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:0}
+.ka-szerk{display:grid;grid-template-rows:auto minmax(0,1fr);border-right:1px solid var(--ka-vonal);min-height:0}
+.ka-ful{display:flex;border-bottom:1px solid var(--ka-vonal);font-size:12px}
+.ka-ful span{padding:8px 14px;color:var(--ka-halk);border-right:1px solid var(--ka-vonal)}
+.ka-ful span.aktiv{color:var(--ka-szoveg);background:var(--ka-bg);border-bottom:2px solid var(--coral);margin-bottom:-1px}
+.ka-kod{margin:0;padding:18px 20px;font:400 clamp(10px,.98vw,14px)/1.65 var(--mono);white-space:pre;overflow:hidden;counter-reset:sor}
+.ka-kod .s{display:block}
+.ka-kod .s::before{counter-increment:sor;content:counter(sor);display:inline-block;width:2.2em;margin-right:1.2em;text-align:right;color:#55504e}
+.ka-kod .kw{color:#8db7dd}
+.ka-kod .st{color:#f79b8e}
+.ka-kod .km{color:#7a7371;font-style:italic}
+.ka-kod .fn{color:#f5f1ef;font-weight:600}
+.ka-kod .sz{color:#c9c2bf}
+.ka-kurzor{display:inline-block;width:.6em;height:1.15em;vertical-align:-.2em;background:var(--coral);animation:ka-villog 1s steps(1) infinite}
+@keyframes ka-villog{50%{opacity:0}}
+.ka-jobb{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.ka-elonezet{padding:20px;display:flex;flex-direction:column;gap:14px;font-family:var(--sans);min-height:0}
+.ka-cim{font-weight:800;font-size:clamp(14px,1.6vw,20px);letter-spacing:-.02em}
+.ka-cim b{font:500 11px var(--mono);color:#8db7dd;margin-left:8px;letter-spacing:0}
+.ka-kartyak{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ka-k{border:1px solid var(--ka-vonal);border-radius:4px;padding:10px 12px;background:var(--ka-panel)}
+.ka-k span{display:block;font-size:11px;color:var(--ka-halk)}
+.ka-k b{display:block;margin-top:4px;font:600 clamp(13px,1.5vw,19px) var(--mono);font-variant-numeric:tabular-nums}
+.ka-k.hiany b{color:#f79b8e}
+.ka-grafikon{flex:1;min-height:0;border:1px solid var(--ka-vonal);border-radius:4px;padding:12px;background:var(--ka-panel);display:flex;flex-direction:column}
+.ka-gcim{font-size:11px;color:var(--ka-halk)}
+.ka-oszlopok{flex:1;display:flex;align-items:flex-end;gap:8%;padding-top:10px;min-height:40px}
+.ka-oszlopok i{flex:1;height:var(--h);background:#55504e;border-radius:2px 2px 0 0;transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ka-oszlopok i.ma{background:#4682b4}
+.ka-term{border-top:1px solid var(--ka-vonal);padding:12px 16px;font:400 clamp(10px,.95vw,13px)/1.7 var(--mono);color:var(--ka-halk);min-height:7.4em;background:#161616}
+.ka-term .p{color:#c9c2bf}
+.ka-term .ok{color:#8db7dd}
+/* animált állapotok: a [data-lep] elemek a kód előrehaladtával jelennek meg */
+.kodanim.fut [data-lep]{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.kodanim.fut [data-lep].kesz{opacity:1;transform:none}
+.kodanim.fut .ka-grafikon:not(.kesz) .ka-oszlopok i{transform:scaleY(0)}
+.kodanim .ka-test{transition:opacity .5s ease}
+.kodanim.ujra .ka-test{opacity:0}
+@media (max-width:760px){
+  .kodanim{aspect-ratio:auto}
+  .ka-test{grid-template-columns:minmax(0,1fr)}
+  .ka-szerk{border-right:0;border-bottom:1px solid var(--ka-vonal)}
+  .ka-kod{height:calc(9 * 1.65em + 24px);font-size:9.5px;padding:12px 14px}
+  .ka-kod .s::before{display:none}
+  .ka-elonezet{padding:14px}
+  .ka-k{padding:8px 9px}
+  .ka-ful span:not(.aktiv){display:none}
+  .ka-oszlopok{min-height:70px}
+}

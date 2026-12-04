@@ -16,10 +16,29 @@ leiras: Belső eszközt, automatizálást és webappot építek cégeknek AI seg
     <p class="gombok be"><a class="gomb" href="#ajanlat" data-goatcounter-click="cta-hero">Ajánlatot kérek</a></p>
   </div>
   <div class="keret">
-    <figure class="hero-kep be">
-      <video autoplay muted loop playsinline preload="auto" poster="vid/adypod.webp" width="1440" height="856" aria-label="Az AdyPod panel a Premiere-ben: a többkamerás podcastot a hang alapján vágja">
-        <source src="vid/adypod.mp4" type="video/mp4">
-      </video>
+    <figure class="hero-kep be kodanim" id="kodanim" role="img" aria-label="Animáció: egy kis raktárkezelő app kódja íródik, mellette összeáll a felülete, a terminálban lefut az ellenőrzés, a tesztek és az élesítés">
+      <div class="ka-fej" aria-hidden="true"><i></i><i></i><i></i><span>raktar-app</span></div>
+      <div class="ka-test" aria-hidden="true">
+        <div class="ka-szerk">
+          <div class="ka-ful"><span class="aktiv">raktar.ts</span><span>+page.svelte</span><span>raktar.test.ts</span></div>
+          <pre class="ka-kod"><code id="ka-kod"></code></pre>
+        </div>
+        <div class="ka-jobb">
+          <div class="ka-elonezet">
+            <div class="ka-cim">Raktár<b>· élő</b></div>
+            <div class="ka-kartyak">
+              <div class="ka-k" data-lep="1"><span>Készlet</span><b>1 284 db</b></div>
+              <div class="ka-k" data-lep="2"><span>Mai rendelés</span><b>37</b></div>
+              <div class="ka-k hiany" data-lep="3"><span>Hiány</span><b>3 tétel</b></div>
+            </div>
+            <div class="ka-grafikon" data-lep="4">
+              <span class="ka-gcim">Kiszállítás, elmúlt 7 nap</span>
+              <div class="ka-oszlopok"><i style="--h:52%"></i><i style="--h:64%"></i><i style="--h:45%"></i><i style="--h:78%"></i><i style="--h:60%"></i><i style="--h:88%"></i><i class="ma" style="--h:71%"></i></div>
+            </div>
+          </div>
+          <div class="ka-term" id="ka-term"></div>
+        </div>
+      </div>
     </figure>
   </div>
 </section>

@@ -2,6 +2,106 @@
 (() => {
   const csendes = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // --- hero: kódból rajzolt fejlesztés-animáció ---
+  // A kód karakterenként íródik, közben jobbra összeáll az app felülete, a végén a terminálban
+  // lefut az ellenőrzés, a tesztek és az élesítés; utána elölről. Csökkentett mozgásnál a kész állapot látszik.
+  const anim = document.getElementById('kodanim');
+  if (anim) {
+    const KOD = [
+      [['km', '// raktár: készlet és hiány egy helyen']],
+      [['kw', 'import'], ['sz', ' { db, termekek } '], ['kw', 'from'], ['st', " './db'"], ['sz', ';']],
+      [],
+      [['kw', 'export async function'], ['fn', ' keszlet'], ['sz', '() {']],
+      [['kw', '  const'], ['sz', ' tetelek = '], ['kw', 'await'], ['sz', ' db.select().from(termekek);']],
+      [['kw', '  const'], ['sz', ' hiany = tetelek.filter((t) => t.db < t.min);']],
+      [['kw', '  return'], ['sz', ' {']],
+      [['sz', '    osszes: tetelek.reduce((s, t) => s + t.db, 0),']],
+      [['sz', '    hiany,']],
+      [['sz', '  };']],
+      [['sz', '}']],
+      [],
+      [['kw', 'export const'], ['fn', ' kiszallitas'], ['sz', ' = (napok = '], ['st', '7'], ['sz', ') =>']],
+      [['sz', '  db.query.rendelesek.osszesites({ napok });']],
+    ];
+    // melyik sor befejezése után jelenik meg az előnézet melyik része
+    const LEPES = { 4: [1], 5: [3], 7: [2], 13: [4] };
+    const TERM = [
+      ['p', '$ npm run check'], ['ok', '✓ 0 hiba, 0 figyelmeztetés'],
+      ['p', '$ npm test'], ['ok', '✓ 12 teszt sikeres'],
+      ['p', '$ npm run deploy'], ['ok', '✓ élesben'],
+    ];
+    const kodEl = document.getElementById('ka-kod');
+    const termEl = document.getElementById('ka-term');
+    const lepEl = [...anim.querySelectorAll('[data-lep]')];
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const sorHossz = KOD.map((s) => s.reduce((n, [, t]) => n + t.length, 0));
+    // a kód első n karaktere HTML-ként, a kurzorral a végén
+    const kodRajz = (sor, kar, kurzor) => {
+      let html = '';
+      for (let i = 0; i <= sor && i < KOD.length; i++) {
+        let maradt = i < sor ? Infinity : kar;
+        let belso = '';
+        for (const [osztaly, szoveg] of KOD[i]) {
+          if (maradt <= 0) break;
+          const resz = szoveg.slice(0, maradt);
+          maradt -= resz.length;
+          belso += '<span class="' + osztaly + '">' + esc(resz) + '</span>';
+        }
+        if (i === sor && kurzor) belso += '<span class="ka-kurzor"></span>';
+        html += '<span class="s">' + (belso || '&#8203;') + '</span>';
+      }
+      kodEl.innerHTML = html;
+      const pre = kodEl.parentElement;
+      pre.scrollTop = pre.scrollHeight; // kis ablakban (mobil) a gépelt sor látsszon
+    };
+    const lepesek = (sor) => {
+      for (const [s, lista] of Object.entries(LEPES)) {
+        if (+s < sor) lista.forEach((n) => lepEl.filter((el) => +el.dataset.lep === n).forEach((el) => el.classList.add('kesz')));
+      }
+    };
+    const termRajz = (n) => { termEl.innerHTML = TERM.slice(0, n).map(([o, t]) => '<div class="' + o + '">' + esc(t) + '</div>').join(''); };
+
+    if (csendes) {
+      kodRajz(KOD.length - 1, sorHossz[KOD.length - 1], true);
+      termRajz(TERM.length);
+    } else {
+      anim.classList.add('fut');
+      const latszik = () => {
+        if (document.hidden) return false;
+        const r = anim.getBoundingClientRect();
+        return r.bottom > 0 && r.top < window.innerHeight;
+      };
+      const varj = (ms) => new Promise((ok) => setTimeout(ok, ms));
+      // nem fut, amíg nem látszik (energia), de nem is ugrik előre
+      const lepj = async (ms) => { await varj(ms); while (!latszik()) await varj(400); };
+      const kor = async () => {
+        for (;;) {
+          lepEl.forEach((el) => el.classList.remove('kesz'));
+          termRajz(0);
+          kodRajz(0, 0, true);
+          anim.classList.remove('ujra');
+          await lepj(700);
+          for (let s = 0; s < KOD.length; s++) {
+            for (let k = 2; k < sorHossz[s] + 2; k += 2) {
+              kodRajz(s, Math.min(k, sorHossz[s]), true);
+              await lepj(22 + Math.random() * 26);
+            }
+            lepesek(s + 1);
+            if (s + 1 < KOD.length) { kodRajz(s + 1, 0, true); await lepj(sorHossz[s] ? 120 : 40); }
+          }
+          for (let t = 1; t <= TERM.length; t++) {
+            await lepj(TERM[t - 1][0] === 'p' ? 400 : 700);
+            termRajz(t);
+          }
+          await lepj(3800);
+          anim.classList.add('ujra');
+          await varj(600);
+        }
+      };
+      kor().catch((e) => console.error('A hero-animáció leállt:', e));
+    }
+  }
+
   // --- bemutató: fül → videó elmosódó áttűnéssel ---
   // Magától végigmegy a szoftvereken; ha valaki kattint, onnantól az ő választása ismétlődik.
   const fulek = [...document.querySelectorAll('.fulek [role="tab"]')];
