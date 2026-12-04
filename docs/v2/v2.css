@@ -1,0 +1,114 @@
+/* gyovaiadam.hu v2 — Kole Jain „4 szint” szerinti landing, a saját arculaton belül:
+   nincs színátmenet és árnyék; a rétegeket hajszálvonal és felület-árnyalat választja el. */
+
+/* függőleges keretvonalak az oldal teljes hosszában */
+.v2{position:relative}
+.v2::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:min(1080px,100%);transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none;z-index:0}
+.v2 section{position:relative}
+@media (max-width:760px){.v2::before{display:none}}
+
+/* menü: logó balra, linkek középen, gomb jobbra (ugyanaz a felirat, mint a heroban) */
+.gomb.kicsi{padding:8px 14px;font-size:14px;line-height:18px}
+@media (max-width:640px){.fej .gomb.kicsi{display:none}}
+
+/* hero: középre zárt, egymás alá rendezett */
+.v2-hero{padding:88px 0 0;border-bottom:0;text-align:center}
+.v2-hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02;letter-spacing:-.045em;max-width:21ch;margin:20px auto 0}
+.v2-hero .bev{font-size:19px;line-height:1.5;max-width:52ch;margin:24px auto 0;color:var(--muted)}
+.v2-hero .gombok{margin:32px 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:none}
+.v2-hero .apro{margin:16px auto 0}
+.jelveny{display:inline-flex;align-items:center;gap:10px;margin:0;padding:6px 12px;border:1px solid var(--line-strong);border-radius:4px;font:500 12px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.jelveny .pont{width:8px;height:8px;background:var(--coral)}
+.hero-kep{margin:64px 0 -140px;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--sunken);position:relative;z-index:1}
+.hero-kep img{display:block;width:100%;height:auto}
+@media (max-width:760px){.v2-hero{padding-top:56px}.hero-kep{margin:40px 0 -48px}}
+
+/* logósor: rámutatásra jelenik meg a felhívás */
+.v2-logok{padding:196px 0 56px;background:var(--sunken)}
+@media (max-width:760px){.v2-logok{padding:88px 0 40px}}
+.logosor{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px 48px;text-decoration:none;color:var(--muted)}
+.logosor-cim{flex-basis:100%;text-align:center;font:500 12px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.logosor-cim .hover{display:none;color:var(--accent-text)}
+.logosor:hover .logosor-cim .alap,.logosor:focus-visible .logosor-cim .alap{display:none}
+.logosor:hover .logosor-cim .hover,.logosor:focus-visible .logosor-cim .hover{display:inline}
+.logosor:hover{color:var(--text)}
+.logo-kep{display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background-color .2s}
+.logo-kep.nova{--m:url("img/logo-nova.svg");width:118px;height:30px}
+.logo-kep.gk{--m:url("img/logo-gondolatkelto.png");width:124px;height:40px}
+.logo-kb{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.logo-kep.kb{--m:url("img/logo-kb.png");width:40px;height:26px}
+
+/* szakaszfejek */
+.fejresz{max-width:640px;margin-bottom:40px}
+.fejresz h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.fejresz .muted{margin-top:16px}
+
+/* munkák: kattintható bemutató, elmosódó áttűnéssel */
+.v2-munkak{padding:96px 0}
+.bemutato{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:32px;align-items:start}
+.fulek{border-top:1px solid var(--line)}
+.fulek button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-left:2px solid transparent;color:var(--muted);padding:14px 12px 14px 14px;cursor:pointer;font:inherit;transition:color .2s,border-color .2s,background-color .2s}
+.fulek button:hover{color:var(--text);background:var(--surface)}
+.fulek button[aria-selected="true"]{color:var(--text);border-left-color:var(--coral);background:var(--surface)}
+.fulek .nev{font-weight:600;font-size:16px}
+.fulek .cimke-kicsi{font:500 11px/22px var(--mono);letter-spacing:.04em;color:var(--muted);text-align:right}
+.fulek button[aria-selected="true"] .cimke-kicsi{color:var(--accent-text)}
+.fulek .leiras{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--muted);max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .35s ease,margin .35s ease}
+.fulek button[aria-selected="true"] .leiras{max-height:8em;opacity:1;margin-top:4px}
+.szinpad{margin:0;position:sticky;top:24px;aspect-ratio:16/10;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--sunken)}
+.szinpad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;filter:blur(14px);transform:scale(1.03);transition:opacity .5s ease,filter .5s ease,transform .6s ease}
+.szinpad img.aktiv{opacity:1;filter:blur(0);transform:scale(1)}
+.szinpad img.telefon{inset:6% auto auto 50%;width:auto;height:88%;object-fit:contain;border:8px solid #111;border-radius:24px;translate:-50% 0}
+@media (max-width:860px){.bemutato{grid-template-columns:minmax(0,1fr)}.szinpad{position:relative;top:0;order:-1}}
+
+/* bento: hajszálvonalas rács */
+.v2-bento{padding:96px 0}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.csempe{background:var(--bg);padding:32px;transition:background-color .2s}
+.csempe:hover{background:var(--surface)}
+.csempe.szeles{grid-column:span 2}
+.csempe h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-bottom:12px;max-width:24ch}
+.csempe p.muted{margin:0;font-size:15px}
+.csempe.szam{display:flex;flex-direction:column;justify-content:flex-end;min-height:200px}
+.csempe.szam b{font:600 72px/1 var(--mono);letter-spacing:-.04em;color:var(--accent-text);font-variant-numeric:tabular-nums}
+.csempe.szam span{margin-top:12px;color:var(--muted);font-size:14px;max-width:24ch}
+@media (max-width:860px){.bento{grid-template-columns:minmax(0,1fr)}.csempe.szeles{grid-column:auto}.csempe.szam{min-height:0}.csempe.szam b{font-size:56px}}
+
+/* középső felhívás */
+.v2-cta{padding:0 0 96px;border-bottom:0}
+.kozep-cta h2{max-width:26ch;font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.03em}
+.kozep-cta p{margin-top:16px}
+
+/* árak: kártyák */
+.v2-arak{padding:96px 0}
+.arkartyak{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.arkartya{background:var(--bg);padding:32px;display:flex;flex-direction:column;border-top:2px solid transparent}
+.arkartya.kiemelt{border-top-color:var(--coral)}
+.arkartya h3{font-size:20px;margin-bottom:8px}
+.arkartya .muted{font-size:15px;margin:0 0 24px}
+.arkartya .ar{margin:auto 0 0;font:500 14px/20px var(--mono);color:var(--muted)}
+.arkartya .ar b{font-size:24px;color:var(--text);font-weight:600}
+.arlab{margin-top:24px}
+.arlab .mono{margin-left:8px}
+@media (max-width:860px){.arkartyak{grid-template-columns:minmax(0,1fr)}}
+
+/* záró felhívás */
+.v2-zaro{padding:96px 0}
+.zaro-blokk{text-align:center;border:1px solid var(--line-strong);border-radius:8px;padding:72px 24px;background:var(--surface)}
+.zaro-blokk h2{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.035em;max-width:20ch;margin:0 auto}
+.zaro-blokk p{margin:16px auto 0}
+.halk h2{font-size:22px}
+
+/* mozgás: betöltéskor a hero, görgetéskor a szakaszok */
+@media (prefers-reduced-motion:no-preference){
+  .v2-hero .be{animation:feljon .7s cubic-bezier(.2,.7,.2,1) both}
+  .v2-hero .be:nth-child(2){animation-delay:.06s}
+  .v2-hero .be:nth-child(3){animation-delay:.12s}
+  .v2-hero .be:nth-child(4){animation-delay:.18s}
+  .v2-hero .be:nth-child(5){animation-delay:.24s}
+  .v2-hero .hero-kep{animation-delay:.3s;animation-duration:.9s}
+  .mozog .felfed{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .mozog .felfed.lathato{opacity:1;transform:none}
+}
+@keyframes feljon{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.szinpad img{transition:none;filter:none;transform:none}}

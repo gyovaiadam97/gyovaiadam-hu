@@ -39,7 +39,8 @@ MENUK = {
       <a href="#arak">Árak</a>
       <a href="{{gyoker}}szoftver-megrendelesre/"{{aktiv:szoftver-megrendelesre}}>Hogyan dolgozom</a>
       <a href="https://gyovaiadam.substack.com" rel="noopener">Napló</a>
-    </nav>""",
+    </nav>
+    <a class="gomb kicsi" href="{{mailto}}?subject=Szoftver%20%C3%B6tlet" data-goatcounter-click="cta-menu">Írj nekem</a>""",
 }
 
 ROVID = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."]
@@ -123,8 +124,19 @@ def main() -> None:
         if menu not in MENUK:
             raise RuntimeError(f"{fajl.name}: ismeretlen menü: {menu}")
         ki = sablon.replace("{{tartalom}}", tartalom).replace("{{nav}}", MENUK[menu])
-        ki = ki.replace("{{fej_extra}}",
-                        '<meta name="robots" content="noindex">' if adat.get("robots") == "noindex" else "")
+        # a menügomb címe a sablon lábléc-linkjéből jön, így a cím egy helyen él (a sablonban)
+        m_cim = re.search(r'href="(mailto:[^"?]+)"', sablon)
+        if not m_cim:
+            raise RuntimeError("A sablon láblécében nincs mailto-link, a menügomb címe nem tölthető ki.")
+        ki = ki.replace("{{mailto}}", m_cim.group(1))
+        fej_extra = []
+        if adat.get("robots") == "noindex":
+            fej_extra.append('<meta name="robots" content="noindex">')
+        if adat.get("css"):  # oldal-specifikus stíluslap a docs gyökeréhez képest, pl. v2/v2.css
+            fej_extra.append(f'<link rel="stylesheet" href="{{{{gyoker}}}}{html.escape(adat["css"], quote=True)}">')
+        if adat.get("js"):
+            fej_extra.append(f'<script defer src="{{{{gyoker}}}}{html.escape(adat["js"], quote=True)}"></script>')
+        ki = ki.replace("{{fej_extra}}", "\n".join(fej_extra))
         ki = ki.replace("{{meres}}", (
             f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" '
             'async src="https://gc.zgo.at/count.js"></script>\n') if GOATCOUNTER else "")
