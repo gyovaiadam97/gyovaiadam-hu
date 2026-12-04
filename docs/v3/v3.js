@@ -2,40 +2,43 @@
 (() => {
   const csendes = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- hero: kódból rajzolt fejlesztés-animáció ---
-  // Kör: a kód íródik → előugrik a kész app (számlálók, oszlopok) → az egér a hiányra kattint →
-  // terminál: tesztek, élesítés → él az app (jön egy új rendelés) → elhalványul, elölről.
-  // Csökkentett mozgásnál és JS nélkül a kész állapot látszik.
+  // --- hero: kódból rajzolt fejlesztés-animáció (futárkövető) ---
+  // A kód karakterenként íródik; közben a térképen kirajzolódnak az útvonalak, elindulnak a futárok,
+  // a címeken felvillan a kézbesítés; a végén a terminálban lefutnak a tesztek és élesbe megy. Utána elölről.
+  // Csökkentett mozgásnál a kész állapot látszik.
   const anim = document.getElementById('kodanim');
   if (anim) {
     const KOD = [
-      [['km', '// raktár: készlet és hiány egy helyen']],
-      [['kw', 'import'], ['sz', ' { db, raktar } '], ['kw', 'from'], ['st', " './db'"], ['sz', ';']],
+      [['km', '// futárok: útvonal és érkezés élőben']],
+      [['kw', 'import'], ['sz', ' { terkep, futarok } '], ['kw', 'from'], ['st', " './geo'"], ['sz', ';']],
       [],
-      [['kw', 'export async function'], ['fn', ' keszlet'], ['sz', '() {']],
-      [['kw', '  const'], ['sz', ' tetel = '], ['kw', 'await'], ['sz', ' db.select()']],
-      [['sz', '    .from(raktar);']],
-      [['kw', '  return'], ['sz', ' {']],
-      [['sz', '    osszes: osszeg(tetel),']],
-      [['sz', '    hiany: tetel.filter((t) => t.db < t.min),']],
-      [['sz', '  };']],
+      [['kw', 'export function'], ['fn', ' utvonal'], ['sz', '(cimek: Cim[]) {']],
+      [['kw', '  const'], ['sz', ' sorrend = legrovidebb(cimek);']],
+      [['kw', '  return'], ['sz', ' terkep.rajzol(sorrend);']],
       [['sz', '}']],
+      [],
+      [['sz', 'futarok.'], ['fn', 'figyel'], ['sz', '((f) => {']],
+      [['sz', '  terkep.mozgat(f.id, f.hely);']],
+      [['sz', '  f.erkezes = becsul(f.hely, f.cel);']],
+      [['kw', '  if'], ['sz', ' (f.megerkezett) jelez(f.cim);']],
+      [['sz', '});']],
     ];
-    const TERM = [['', '$ npm test'], ['ok', '✓ 12 teszt sikeres'], ['', '$ npm run deploy'], ['elo', '✓ élesben']];
+    const TERM = [
+      ['p', '$ npm run check'], ['ok', '✓ 0 hiba, 0 figyelmeztetés'],
+      ['p', '$ npm test'], ['ok', '✓ 18 teszt sikeres'],
+      ['p', '$ npm run deploy'], ['ok', '✓ élesben'],
+    ];
     const kodEl = document.getElementById('ka-kod');
     const termEl = document.getElementById('ka-term');
-    const szerk = anim.querySelector('.ka-szerk');
-    const app = anim.querySelector('.ka-app');
-    const eger = document.getElementById('ka-eger');
-    const hiany = document.getElementById('ka-hiany');
-    const rendeles = document.getElementById('ka-rendeles');
-    const ma = document.getElementById('ka-ma');
-    const szamlalok = [...anim.querySelectorAll('[data-cel]')];
-    anim.querySelectorAll('.ka-oszlopok i').forEach((o, i) => { o.style.transitionDelay = (i * 70) + 'ms'; });
+    const lepEl = [...anim.querySelectorAll('[data-lep]')];
+    const utak = [1, 2, 3].map((n) => document.getElementById('ka-ut' + n));
+    const futarok = [1, 2, 3].map((n) => document.getElementById('ka-f' + n));
+    const celok = [1, 2, 3].map((n) => document.getElementById('ka-cel' + n));
+    const utonEl = document.getElementById('ka-uton');
+    const keszEl = document.getElementById('ka-kesz');
+    const hossz = utak.map((u) => u.getTotalLength());
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const sorHossz = KOD.map((s) => s.reduce((n, [, t]) => n + t.length, 0));
-    const szam = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); // magyar ezres tagolás: 1 284
-    const kiir = (el, n) => { el.textContent = szam(n) + (el.dataset.utotag || ''); };
     const kodRajz = (sor, kar) => {
       let html = '';
       for (let i = 0; i <= sor && i < KOD.length; i++) {
@@ -51,21 +54,22 @@
         html += '<span class="s">' + (belso || '&#8203;') + '</span>';
       }
       kodEl.innerHTML = html;
-      kodEl.parentElement.scrollTop = kodEl.parentElement.scrollHeight;
+      kodEl.parentElement.scrollTop = kodEl.parentElement.scrollHeight; // kis ablakban a gépelt sor látsszon
     };
     const termRajz = (n) => { termEl.innerHTML = TERM.slice(0, n).map(([o, t]) => '<div class="' + o + '">' + esc(t) + '</div>').join(''); };
-    // az egér célpontja a doboz százalékában (az elem közepe táján)
-    const celoz = (el, dx = 0.55, dy = 0.6) => {
-      const a = anim.getBoundingClientRect(), r = el.getBoundingClientRect();
-      eger.style.left = ((r.left - a.left + r.width * dx) / a.width * 100) + '%';
-      eger.style.top = ((r.top - a.top + r.height * dy) / a.height * 100) + '%';
+    const mutat = (n) => lepEl.filter((el) => +el.dataset.lep === n).forEach((el) => el.classList.add('kesz'));
+    const utRajz = (i, kesz) => {
+      const u = utak[i];
+      u.style.transition = kesz === null ? 'none' : '';
+      u.style.strokeDasharray = hossz[i];
+      u.style.strokeDashoffset = kesz ? 0 : hossz[i];
     };
+    const hely = (i, x) => { const pt = utak[i].getPointAtLength(hossz[i] * x); futarok[i].setAttribute('cx', pt.x); futarok[i].setAttribute('cy', pt.y); };
 
     if (csendes) {
       kodRajz(KOD.length - 1, sorHossz[KOD.length - 1]);
       termRajz(TERM.length);
-      szamlalok.forEach((el) => kiir(el, +el.dataset.cel));
-      anim.classList.add('oszlop');
+      utak.forEach((_, i) => { utRajz(i, true); hely(i, 0.6 + i * 0.1); });
     } else {
       anim.classList.add('fut');
       const latszik = () => {
@@ -75,70 +79,54 @@
       };
       const varj = (ms) => new Promise((ok) => setTimeout(ok, ms));
       const lepj = async (ms) => { await varj(ms); while (!latszik()) await varj(400); };
-      const szamol = (el, cel, ms) => new Promise((ok) => {
+      let kor = 0; // körszámláló: az előző kör futárjai leállnak, ha új kör indul
+      let uton = 0;
+      let kesz = 146;
+      const villan = (el) => { el.classList.add('villan'); setTimeout(() => el.classList.remove('villan'), 500); };
+      const indit = (i, ms) => {
+        const sajat = kor;
+        futarok[i].classList.add('indul');
         const t0 = performance.now();
         const tik = (t) => {
+          if (sajat !== kor) return;
           const x = Math.min(1, (t - t0) / ms);
-          kiir(el, Math.round(cel * (1 - Math.pow(1 - x, 3))));
-          if (x < 1) requestAnimationFrame(tik); else ok();
+          hely(i, x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+          if (x < 1) { requestAnimationFrame(tik); return; }
+          celok[i].classList.add('kesz');
+          uton -= 1; utonEl.textContent = uton + ' futár';
+          kesz += 1; keszEl.textContent = String(kesz); villan(keszEl);
         };
         requestAnimationFrame(tik);
-      });
-      const kor = async () => {
+      };
+      const egyKor = async () => {
         for (;;) {
-          // alaphelyzet
-          [app, termEl].forEach((e) => e.classList.remove('mutat'));
-          szerk.classList.remove('hatter');
-          hiany.classList.remove('kijelolt');
-          anim.classList.remove('oszlop', 'eger');
-          eger.style.left = '104%'; eger.style.top = '96%';
-          ma.style.setProperty('--h', '.62');
-          szamlalok.forEach((el) => kiir(el, 0));
+          kor += 1;
+          lepEl.forEach((el) => el.classList.remove('kesz'));
+          futarok.forEach((f, i) => { f.classList.remove('indul'); hely(i, 0); });
+          celok.forEach((c) => c.classList.remove('kesz'));
+          utak.forEach((_, i) => utRajz(i, null));
+          uton = 3; kesz = 146;
+          utonEl.textContent = '3 futár'; keszEl.textContent = '146';
           termRajz(0);
           kodRajz(0, 0);
           anim.classList.remove('ujra');
-          await lepj(600);
-          // 1. kód
+          await lepj(700);
           for (let s = 0; s < KOD.length; s++) {
             for (let k = 2; k < sorHossz[s] + 2; k += 2) { kodRajz(s, Math.min(k, sorHossz[s])); await lepj(20 + Math.random() * 24); }
-            if (s + 1 < KOD.length) { kodRajz(s + 1, 0); await lepj(sorHossz[s] ? 110 : 40); }
+            if (s === 5) utak.forEach((_, i) => setTimeout(() => utRajz(i, true), i * 260));       // útvonalak
+            if (s === 9) { [5200, 6800, 6000].forEach((ms, i) => setTimeout(() => indit(i, ms), i * 350)); mutat(1); } // futárok indulnak
+            if (s === 10) mutat(3);
+            if (s === 11) mutat(2);
+            if (s + 1 < KOD.length) { kodRajz(s + 1, 0); await lepj(sorHossz[s] ? 120 : 40); }
           }
-          await lepj(350);
-          // 2. az app előugrik
-          szerk.classList.add('hatter');
-          app.classList.add('mutat');
-          await lepj(450);
-          anim.classList.add('oszlop');
-          szamlalok.forEach((el, i) => setTimeout(() => szamol(el, +el.dataset.cel, 1100), i * 120));
-          await lepj(1500);
-          // 3. az egér a hiányra kattint
-          anim.classList.add('eger');
-          await lepj(50);
-          celoz(hiany);
-          await lepj(1200);
-          eger.classList.add('katt'); hiany.classList.add('kijelolt');
-          await lepj(160);
-          eger.classList.remove('katt');
-          await lepj(500);
-          celoz(app, 0.9, 1.15);
-          // 4. terminál
-          termEl.classList.add('mutat');
-          for (let t = 1; t <= TERM.length; t++) { await lepj(t % 2 ? 380 : 650); termRajz(t); }
-          // 5. él: új rendelés érkezik
-          await lepj(900);
-          const b = rendeles.querySelector('b');
-          for (const n of [38, 39]) {
-            rendeles.classList.add('villan'); kiir(b, n);
-            ma.style.setProperty('--h', n === 38 ? '.68' : '.74');
-            await lepj(450); rendeles.classList.remove('villan');
-            await lepj(900);
-          }
-          await lepj(1600);
+          for (let t = 1; t <= TERM.length; t++) { await lepj(TERM[t - 1][0] === 'p' ? 380 : 650); termRajz(t); }
+          while (uton > 0) await lepj(300);
+          await lepj(2600);
           anim.classList.add('ujra');
-          await varj(700);
+          await varj(600);
         }
       };
-      kor().catch((e) => console.error('A hero-animáció leállt:', e));
+      egyKor().catch((e) => console.error('A hero-animáció leállt:', e));
     }
   }
 

@@ -10,33 +10,52 @@ leiras: Belső eszközt, automatizálást és webappot építek cégeknek AI seg
 <div class="v3">
 
 <section class="v3-hero">
-  <div class="keret hero-racs">
-    <div class="hero-szoveg">
-      <h1 class="be">Megépítem a szoftvert, amit a céged tényleg használ.<span class="kurzor"></span></h1>
-      <p class="bev be">Belső eszközt, automatizálást és webappot építek. Előre kapsz fix árat, és a kód a tiéd marad.</p>
-      <p class="gombok be"><a class="gomb" href="#ajanlat" data-goatcounter-click="cta-hero">Ajánlatot kérek</a></p>
-    </div>
-    <figure class="kodanim be" id="kodanim" role="img" aria-label="Animáció: egy kis raktárkezelő app kódja íródik, előugrik a kész felülete, a terminálban lefutnak a tesztek és élesbe megy">
-      <div class="ka-ablak ka-szerk" aria-hidden="true">
-        <div class="ka-fej"><i></i><i></i><i></i><span>raktar.ts</span></div>
-        <pre class="ka-kod"><code id="ka-kod"></code></pre>
-      </div>
-      <div class="ka-ablak ka-app" aria-hidden="true">
-        <div class="ka-fej"><i></i><i></i><i></i><span>Raktár</span><b class="ka-elo"><em></em>élő</b></div>
-        <div class="ka-app-test">
-          <div class="ka-kartyak">
-            <div class="ka-k"><span>Készlet</span><b data-cel="1284" data-utotag=" db">0 db</b></div>
-            <div class="ka-k" id="ka-rendeles"><span>Mai rendelés</span><b data-cel="37">0</b></div>
-            <div class="ka-k hiany" id="ka-hiany"><span>Hiány</span><b data-cel="3" data-utotag=" tétel">0 tétel</b></div>
+  <div class="keret">
+    <h1 class="be">Megépítem a szoftvert, amit a céged tényleg használ.<span class="kurzor"></span></h1>
+    <p class="bev be">Belső eszközt, automatizálást és webappot építek. Előre kapsz fix árat, és a kód a tiéd marad.</p>
+    <p class="gombok be"><a class="gomb" href="#ajanlat" data-goatcounter-click="cta-hero">Ajánlatot kérek</a></p>
+  </div>
+  <div class="keret">
+    <figure class="hero-kep be kodanim" id="kodanim" role="img" aria-label="Animáció: egy futárkövető app kódja íródik, mellette a térképen kirajzolódnak az útvonalak, elindulnak a futárok, a terminálban lefutnak a tesztek és élesbe megy">
+      <div class="ka-fej" aria-hidden="true"><i></i><i></i><i></i><span>futar-app</span></div>
+      <div class="ka-test" aria-hidden="true">
+        <div class="ka-szerk">
+          <div class="ka-ful"><span class="aktiv">futarok.ts</span><span>Terkep.svelte</span><span>futarok.test.ts</span></div>
+          <pre class="ka-kod"><code id="ka-kod"></code></pre>
+        </div>
+        <div class="ka-jobb">
+          <div class="ka-elonezet">
+            <div class="ka-cim">Futárok<b><em></em>élő</b></div>
+            <div class="ka-terkep">
+              <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid meet">
+                <path class="folyo" d="M262 -10 C 236 50, 292 110, 258 160 S 250 205, 272 230"/>
+                <g class="utcak">
+                  <path d="M0 38 H400 M0 92 H400 M0 146 H400 M0 188 H400"/>
+                  <path d="M52 0 V210 M128 0 V210 M206 0 V210 M318 0 V210 M372 0 V210"/>
+                  <path d="M0 210 L170 0 M206 146 L400 20"/>
+                </g>
+                <path class="ut ut1" id="ka-ut1" d="M52 188 V92 H128 V38 H206"/>
+                <path class="ut ut2" id="ka-ut2" d="M52 188 H128 V146 H318 V92 H372"/>
+                <path class="ut ut3" id="ka-ut3" d="M52 188 H206 V146 H318 V38"/>
+                <g class="cimek"><circle cx="90" cy="38" r="3"/><circle cx="168" cy="92" r="3"/><circle cx="128" cy="120" r="3"/><circle cx="345" cy="188" r="3"/><circle cx="372" cy="146" r="3"/><circle cx="206" cy="188" r="3"/><circle cx="290" cy="92" r="3"/></g>
+                <rect class="raktar" x="44" y="180" width="16" height="16" rx="2"/>
+                <g class="cel" id="ka-cel1" transform="translate(206 38)"><circle r="9" class="gyuru"/><circle r="4.5"/></g>
+                <g class="cel" id="ka-cel2" transform="translate(372 92)"><circle r="9" class="gyuru"/><circle r="4.5"/></g>
+                <g class="cel" id="ka-cel3" transform="translate(318 38)"><circle r="9" class="gyuru"/><circle r="4.5"/></g>
+                <circle class="futar f1" id="ka-f1" r="5.5" cx="52" cy="188"/>
+                <circle class="futar f2" id="ka-f2" r="5.5" cx="52" cy="188"/>
+                <circle class="futar f3" id="ka-f3" r="5.5" cx="52" cy="188"/>
+              </svg>
+            </div>
+            <div class="ka-kartyak">
+              <div class="ka-k" data-lep="1"><span>Úton</span><b id="ka-uton">3 futár</b></div>
+              <div class="ka-k" data-lep="2"><span>Kiszállítva ma</span><b id="ka-kesz">146</b></div>
+              <div class="ka-k" data-lep="3"><span>Átlagidő</span><b>23 perc</b></div>
+            </div>
           </div>
-          <div class="ka-grafikon">
-            <span>Kiszállítás, elmúlt 7 nap</span>
-            <div class="ka-oszlopok"><i style="--h:.52"></i><i style="--h:.64"></i><i style="--h:.45"></i><i style="--h:.78"></i><i style="--h:.6"></i><i style="--h:.88"></i><i class="ma" id="ka-ma" style="--h:.62"></i></div>
-          </div>
+          <div class="ka-term" id="ka-term"></div>
         </div>
       </div>
-      <div class="ka-ablak ka-term" id="ka-term" aria-hidden="true"></div>
-      <svg class="ka-eger" id="ka-eger" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 2 L2 19 L6.5 15 L9.5 22 L12.5 20.7 L9.6 14 L16 14 Z"/></svg>
     </figure>
   </div>
 </section>
