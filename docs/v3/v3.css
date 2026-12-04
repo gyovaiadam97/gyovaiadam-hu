@@ -218,3 +218,12 @@
 .ka-terkep .f1{stroke:#f79b8e}.ka-terkep .f2{stroke:#4682b4}.ka-terkep .f3{stroke:#8f8785}
 .kodanim.fut .ka-terkep .futar:not(.indul){opacity:0}
 .ka-k b.villan{color:#8db7dd}
+
+/* vélemények: két kártya, korall idézőjel */
+.idezetek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.idezet{margin:0;padding:32px;border:1px solid var(--line);border-radius:8px;background:var(--sunken);display:flex;flex-direction:column;gap:24px}
+.idezet blockquote{margin:0;position:relative;padding-top:36px}
+.idezet blockquote::before{content:"„";position:absolute;left:-2px;top:-46px;font:800 64px/1 var(--sans);color:var(--accent-text,var(--coral))}
+.idezet blockquote p{margin:0;font-size:18px;line-height:1.6}
+.idezet figcaption{margin-top:auto;font:500 13px var(--mono);letter-spacing:.04em;color:var(--muted)}
+@media (max-width:760px){.idezetek{grid-template-columns:minmax(0,1fr)}.idezet{padding:24px}.idezet blockquote p{font-size:17px}}
