@@ -23,6 +23,25 @@ FEED = "https://gyovaiadam.substack.com/feed"
 LEVELEK_JSON = ITT / "levelek.json"
 HONAPOK = ["január", "február", "március", "április", "május", "június", "július",
            "augusztus", "szeptember", "október", "november", "december"]
+# GoatCounter-kód (a fiók neve a goatcounter.com-on). Üres = nincs mérőkód az oldalakon.
+GOATCOUNTER = ""
+
+MENUK = {
+    "regi": """    <nav class="nav" aria-label="Fő menü">
+      <a href="{{gyoker}}#munkak">Munkáim</a>
+      <a href="{{gyoker}}#harness">Harness</a>
+      <a href="{{gyoker}}szoftver-megrendelesre/"{{aktiv:szoftver-megrendelesre}}>Szoftver megrendelésre</a>
+      <a href="https://gyovaiadam.substack.com" rel="noopener">Napló</a>
+    </nav>""",
+    # a v2 menüje: Árak külön pont (Rob Walling-videó 6. pontja), a Harness kikerült
+    "v2": """    <nav class="nav" aria-label="Fő menü">
+      <a href="#munkak">Munkáim</a>
+      <a href="#arak">Árak</a>
+      <a href="{{gyoker}}szoftver-megrendelesre/"{{aktiv:szoftver-megrendelesre}}>Hogyan dolgozom</a>
+      <a href="https://gyovaiadam.substack.com" rel="noopener">Napló</a>
+    </nav>""",
+}
+
 ROVID = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."]
 
 
@@ -88,7 +107,9 @@ def fejlec(szoveg: str, fajl: Path) -> tuple[dict, str]:
 def main() -> None:
     offline = "--offline" in sys.argv
     sablon = (ITT / "sablon.html").read_text(encoding="utf-8")
-    lev = levelek_html(levelek(offline))
+    lista = levelek(offline)
+    lev = levelek_html(lista)
+    lev3 = levelek_html(lista, 3)
     oldalak = sorted((ITT / "oldalak").glob("*.html"))
     if not oldalak:
         raise RuntimeError("Nincs egyetlen oldal sem az epito/oldalak mappában.")
@@ -97,8 +118,16 @@ def main() -> None:
         ut = adat["ut"].strip("/")
         melyseg = len(ut.split("/")) if ut else 0
         gyoker = "../" * melyseg
-        tartalom = tartalom.replace("{{levelek}}", lev)
-        ki = sablon.replace("{{tartalom}}", tartalom)
+        tartalom = tartalom.replace("{{levelek}}", lev).replace("{{levelek3}}", lev3)
+        menu = adat.get("menu", "regi")
+        if menu not in MENUK:
+            raise RuntimeError(f"{fajl.name}: ismeretlen menü: {menu}")
+        ki = sablon.replace("{{tartalom}}", tartalom).replace("{{nav}}", MENUK[menu])
+        ki = ki.replace("{{fej_extra}}",
+                        '<meta name="robots" content="noindex">' if adat.get("robots") == "noindex" else "")
+        ki = ki.replace("{{meres}}", (
+            f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" '
+            'async src="https://gc.zgo.at/count.js"></script>\n') if GOATCOUNTER else "")
         ki = ki.replace("{{cim}}", html.escape(adat["cim"]))
         ki = ki.replace("{{leiras}}", html.escape(adat["leiras"], quote=True))
         ki = re.sub(r"\{\{aktiv:([^}]+)\}\}",

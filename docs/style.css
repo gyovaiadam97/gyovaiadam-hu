@@ -128,3 +128,34 @@ details p{margin:12px 0 0;color:var(--muted)}
 .hitvallas p{font-size:clamp(20px,2.6vw,24px);line-height:1.35;letter-spacing:-.01em;max-width:34ch;margin:0;padding:20px 0;border-bottom:1px solid var(--line)}
 .hitvallas p:first-child{padding-top:0}
 .hitvallas p.zaro{font-weight:800;letter-spacing:-.02em;border-bottom:0;color:var(--accent-text)}
+
+/* v2: logósor (Rob Walling 5. pont: társas bizonyíték) */
+.logosor{display:flex;align-items:center;flex-wrap:wrap;gap:20px 40px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted)}
+.logosor .label{margin:0;flex-basis:100%}
+.logo-kep{display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.logo-kep.nova{--m:url("v2/img/logo-nova.svg");width:118px;height:30px}
+.logo-kep.gk{--m:url("v2/img/logo-gondolatkelto.png");width:124px;height:40px}
+.logo-kb{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.logo-kep.kb{--m:url("v2/img/logo-kb.png");width:40px;height:26px}
+
+/* v2: munkák képernyőképpel (Rob Walling 4. pont) */
+.munka{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center;padding:48px 0;border-bottom:1px solid var(--line)}
+.munka:first-of-type{margin-top:40px;border-top:1px solid var(--line)}
+.munka h3{font-size:24px;margin:12px 0 12px}
+.munka p{margin-bottom:12px}
+.ablak{margin:0;background:var(--sunken);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ablak-fej{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ablak-fej i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
+.ablak img,.telefon img{display:block;width:100%;height:auto}
+.telefon{margin:0 auto;width:min(240px,70%);border:8px solid #111;border-radius:28px;overflow:hidden;background:#111}
+@media (max-width:820px){.munka{grid-template-columns:minmax(0,1fr);gap:20px;padding:32px 0}}
+
+/* v2: középső felhívás, előnyök, halk napló */
+.sav{border-bottom:0;padding-bottom:0}
+.kozep-cta h2{max-width:28ch}
+.kozep-cta p{margin-top:16px}
+.elonyok{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.elonyok h3{font-size:18px;margin-bottom:8px}
+.elonyok p{margin:0}
+@media (max-width:640px){.elonyok{grid-template-columns:minmax(0,1fr);gap:24px}}
+.halk h2{font-size:22px}
