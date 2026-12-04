@@ -6,3 +6,7 @@ DESIGN.md
 DESIGN-harvest.md
 DESIGN-v2.md
 SZOFTVEREK.md
+
+relay/.venv/
+__pycache__/
+.pytest_cache/

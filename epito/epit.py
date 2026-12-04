@@ -41,6 +41,13 @@ MENUK = {
       <a href="https://gyovaiadam.substack.com" rel="noopener">Napló</a>
     </nav>
     <a class="gomb kicsi" href="{{mailto}}?subject=Szoftver%20%C3%B6tlet" data-goatcounter-click="cta-menu">Írj nekem</a>""",
+    # a v3 menüje: árak és napló nélkül; a gomb felirata ugyanaz, mint a heroban
+    "v3": """    <nav class="nav" aria-label="Fő menü">
+      <a href="#munkak">Munkáim</a>
+      <a href="#hogyan">Mit kapsz</a>
+      <a href="#gyik">Kérdések</a>
+    </nav>
+    <a class="gomb kicsi" href="#ajanlat" data-goatcounter-click="cta-menu">Ajánlatot kérek</a>""",
 }
 
 ROVID = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."]

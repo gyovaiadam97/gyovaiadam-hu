@@ -1,0 +1,20 @@
+[Unit]
+Description=gyovaiadam.hu ajánlatkérő végpont
+After=network.target
+
+[Service]
+User=gyovai-ajanlat
+Group=gyovai-ajanlat
+WorkingDirectory=/opt/gyovai-ajanlat
+EnvironmentFile=/etc/gyovai-ajanlat.env
+ExecStart=/opt/gyovai-ajanlat/venv/bin/uvicorn ajanlat:app --host 127.0.0.1 --port 8796 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/gyovai-ajanlat /var/log/gyovai-ajanlat
+PrivateTmp=true
+MemoryMax=200M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+# a VPS-en bevált verziók (nova-feedback, 2026-12-04); a fastapi 0.165 + sentry-sdk 3 együtt 500-at adott
+fastapi==0.162.0
+starlette==1.10.0
+uvicorn==0.54.0
+pydantic==2.14.1
+sentry-sdk==2.73.0
+opentelemetry-api==1.45.1  # az 1.46 get_logger-hívása 500-at ad a fastapi 0.162 telemetriájával
