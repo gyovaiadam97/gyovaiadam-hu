@@ -53,6 +53,16 @@ MENUK = {
 ROVID = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."]
 
 
+
+def verzio(ut: str) -> str:
+    """A docs/ alatti fájl tartalmából számolt rövid jel: ha változik a fájl, a böngésző újra letölti
+    (a GitHub Pages 10 percig gyorsítótáraz, enélkül régi CSS jöhet új HTML-lel)."""
+    import hashlib
+    f = ITT.parent / "docs" / ut
+    if not f.is_file():
+        raise RuntimeError(f"Hiányzó oldal-fájl: docs/{ut}")
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+
 def levelek_letolt() -> list[dict]:
     keres = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0 (site-builder)"})
     with urllib.request.urlopen(keres, timeout=20) as valasz:
@@ -140,9 +150,9 @@ def main() -> None:
         if adat.get("robots") == "noindex":
             fej_extra.append('<meta name="robots" content="noindex">')
         if adat.get("css"):  # oldal-specifikus stíluslap a docs gyökeréhez képest, pl. v2/v2.css
-            fej_extra.append(f'<link rel="stylesheet" href="{{{{gyoker}}}}{html.escape(adat["css"], quote=True)}">')
+            fej_extra.append(f'<link rel="stylesheet" href="{{{{gyoker}}}}{html.escape(adat["css"], quote=True)}?v={verzio(adat["css"])}">')
         if adat.get("js"):
-            fej_extra.append(f'<script defer src="{{{{gyoker}}}}{html.escape(adat["js"], quote=True)}"></script>')
+            fej_extra.append(f'<script defer src="{{{{gyoker}}}}{html.escape(adat["js"], quote=True)}?v={verzio(adat["js"])}"></script>')
         ki = ki.replace("{{fej_extra}}", "\n".join(fej_extra))
         ki = ki.replace("{{meres}}", (
             f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" '
